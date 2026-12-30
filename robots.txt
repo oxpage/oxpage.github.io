@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oxpage.github.io/sitemap.xml
+Sitemap: https://oxpage.cc/sitemap.xml
