@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ox-back" x1="20" y1="18" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="ox-mid" x1="24" y1="22" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#274FEE"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="ox-accent" x1="56" y1="36" x2="104" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft squircle base (Univer-inspired clean geometric layered sheets) -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#F4F7FF" stroke="#E2E8F8" stroke-width="2"/>
+
+  <!-- Back translucent sheet (emerald/cyan) -->
+  <rect x="44" y="24" width="56" height="66" rx="14" fill="url(#ox-accent)" fill-opacity="0.22"/>
+
+  <!-- Middle primary geometric sheet (Univer electric royal blue) -->
+  <rect x="28" y="34" width="58" height="68" rx="15" fill="url(#ox-mid)"/>
+
+  <!-- Top overlapping crisp white/frosted sheet forming clean "O" aperture + folded corner -->
+  <path d="M52 28 H84 C92.8366 28 100 35.1634 100 44 V78 C100 86.8366 92.8366 94 84 94 H52 C43.1634 94 36 86.8366 36 78 V44 C36 35.1634 43.1634 28 52 28 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M52 28 H84 C92.8366 28 100 35.1634 100 44 V78 C100 86.8366 92.8366 94 84 94 H52 C43.1634 94 36 86.8366 36 78 V44 C36 35.1634 43.1634 28 52 28 Z" stroke="url(#ox-back)" stroke-width="2.5"/>
+
+  <!-- Inner geometric document precision mark (minimalist O + page grid lines) -->
+  <rect x="50" y="44" width="36" height="34" rx="10" fill="url(#ox-mid)"/>
+  <circle cx="68" cy="61" r="8.5" fill="#FFFFFF"/>
+  <circle cx="68" cy="61" r="3.5" fill="#274FEE"/>
+</svg>

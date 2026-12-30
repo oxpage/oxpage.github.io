@@ -1,0 +1,12 @@
+# Bundled Open-Source Demo Fonts (Zero AGPL/GPL, Commercial-Safe)
+
+These fonts are shipped exclusively as static demo assets for the browser WebAssembly
+Playground (not packaged inside crates.io or npm distributions):
+
+- Carlito (Regular, Bold) — SIL Open Font License 1.1 (metric-compatible with Calibri)
+- Caladea (Regular, Bold) — Apache License 2.0 (metric-compatible with Cambria)
+- Liberation Sans / Serif / Mono — SIL Open Font License 1.1 (metric-compatible with Arial / Times New Roman / Courier New)
+- STIX Two Math — SIL Open Font License 1.1 (metric-compatible with Cambria Math)
+- DejaVu Sans — Bitstream Vera License / Public Domain (broad Unicode & mathematical operator coverage)
+- DroidSansFallbackFull — Apache License 2.0 (see LICENSE-APACHE.txt)
+- IPAPGothic (ipagp.ttf) & IPAPMincho (ipamp.ttf) — IPA Font License Agreement v1.0 (proportional Japanese / CJK Gothic & Mincho)
