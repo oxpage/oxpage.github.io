@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React, Vue 3, Svelte &amp; Web Component Office Preview (DOCX / PPTX / XLSX) — oxpage SDK</title>
+    <meta
+      name="description"
+      content="Preview DOCX, PPTX, XLSX, CSV, WPS, and legacy Office documents 100% client-side in React 18/19, Vue 3, Svelte 4/5, and Web Components using oxpage v0.9.0 WebAssembly SDK with built-in Web Worker and PDF 1.7 export."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://oxpage.cc/guides/frontend-office-preview/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/oxpage-assets/oxpage-logo.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="React, Vue 3, Svelte & Web Component Office Preview — oxpage SDK" />
+    <meta property="og:description" content="One npm package (oxpage) with oxpage/react, oxpage/vue, oxpage/svelte, and oxpage/element for zero-backend DOCX/PPTX/XLSX preview & PDF export." />
+    <meta property="og:url" content="https://oxpage.cc/guides/frontend-office-preview/" />
+    <meta property="og:image" content="https://oxpage.cc/oxpage-assets/social-preview.png" />
+    <style>
+      :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc; --brand:#2563eb; }
+      body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.7; }
+      header { border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; }
+      .nav { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .brand { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; }
+      .links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+      .links a { color:var(--muted); text-decoration:none; }
+      .links a:hover { color:var(--brand); }
+      main { max-width:960px; margin:0 auto; padding:36px 20px 72px; }
+      h1 { font-size:32px; line-height:1.25; margin:0 0 12px; }
+      h2 { font-size:22px; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+      p, li { color:#1e293b; }
+      .lead { font-size:17px; color:var(--muted); margin-bottom:24px; }
+      .callout { background:var(--soft); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:8px; padding:16px 18px; margin:20px 0; }
+      table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+      th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+      th { background:var(--soft); font-weight:600; }
+      pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:10px; overflow:auto; font-size:13px; line-height:1.55; }
+      code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .cta { display:inline-block; background:var(--brand); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; margin-right:10px; }
+      .cta.sec { background:#fff; color:var(--fg); border:1px solid var(--border); }
+      footer { border-top:1px solid var(--border); padding:24px 20px; text-align:center; font-size:13px; color:var(--muted); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "React, Vue 3, Svelte & Web Component Office Document Preview in Pure WebAssembly",
+            "description": "How to preview DOCX, PPTX, XLSX, CSV, WPS and encrypted Office files client-side with oxpage/react, oxpage/vue, oxpage/svelte, and oxpage/element.",
+            "url": "https://oxpage.cc/guides/frontend-office-preview/",
+            "author": { "@type": "Organization", "name": "oxpage", "url": "https://oxpage.cc/" },
+            "dateModified": "2027-01-02"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does oxpage compare to mammoth.js, docx-preview, vue-office, and SheetJS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Unlike HTML approximation libraries such as mammoth.js or docx-preview, oxpage runs a true OpenType shaping, CJK kinsoku, pagination, 160+ Excel formula, and chart engine inside WebAssembly, supporting DOCX, PPTX, XLSX, CSV, WPS, legacy Office, RTF, and ODF with exact page boundaries and client-side vector PDF 1.7 export."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a class="brand" href="/">oxpage v0.9.0</a>
+        <div class="links">
+          <a href="/">Live Playground</a>
+          <a href="/docs/">Docs</a>
+          <a href="/compare/libreoffice-alternative/">vs LibreOffice</a>
+          <a href="/compare/onlyoffice-alternative/">vs OnlyOffice</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/oxpage/oxpage">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>Frontend Office Document Preview for React, Vue 3, Svelte &amp; Web Components</h1>
+      <p class="lead">
+        Install one zero-AGPL package (<code>npm install oxpage</code>) to render <strong>DOCX, PPTX, XLSX, CSV, WPS, legacy Office, RTF &amp; ODF</strong> directly inside the browser via WebAssembly — with true page layout, live Excel formulas, native OOXML charts, encrypted file unlock, and vector PDF 1.7 export.
+      </p>
+
+      <div class="callout">
+        <strong>中文摘要（React / Vue 3 / Svelte 纯前端 Office 预览组件）：</strong>
+        相比仅做 HTML 近似转换的 <code>mammoth</code> / <code>docx-preview</code> / <code>vue-office</code>，<code>oxpage</code> 在单包中内置 <code>oxpage/react</code>、<code>oxpage/vue</code>、<code>oxpage/svelte</code> 与零依赖 Web Component <code>oxpage/element</code>，统一支持 Word/PPT/Excel/WPS 精确分页与前端直接导出矢量 PDF，并支持 Web Worker 离屏渲染避免主线程卡顿。
+      </div>
+
+      <h2>oxpage vs JS Office Preview Libraries</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>oxpage (WASM + Official SDKs)</th>
+            <th>mammoth / docx-preview</th>
+            <th>vue-office / SheetJS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unified Formats</strong></td>
+            <td>DOCX, PPTX, XLSX, XLSM, CSV, WPS, DOC/XLS/PPT, RTF, ODF</td>
+            <td>DOCX only</td>
+            <td>Separate packages; limited PPTX/charts</td>
+          </tr>
+          <tr>
+            <td><strong>Exact Pagination &amp; CJK Kinsoku</strong></td>
+            <td>Yes (true Rust pagination + widow/orphan + headers/footers)</td>
+            <td>No (flowing browser HTML)</td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <td><strong>Live Excel Formulas &amp; Charts</strong></td>
+            <td>160+ formulas, dynamic arrays, 3D/Bubble/Stock/Surface/ChartEx</td>
+            <td>No</td>
+            <td>Formula evaluation limited / commercial add-on</td>
+          </tr>
+          <tr>
+            <td><strong>Client-Side Vector PDF 1.7 Export</strong></td>
+            <td>Built-in (font subsetting + bookmarks + links)</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Framework Support</strong></td>
+            <td><code>oxpage/react</code>, <code>oxpage/vue</code>, <code>oxpage/svelte</code>, <code>oxpage/element</code></td>
+            <td>Manual DOM wiring</td>
+            <td>Vue-centric or headless JS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Install &amp; Vite Setup</h2>
+      <pre><code>npm install oxpage</code></pre>
+      <pre><code>// vite.config.ts
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  optimizeDeps: { exclude: ["oxpage"] },
+  build: { target: "es2022" },
+});</code></pre>
+
+      <h2>React 18/19 &amp; Next.js (<code>oxpage/react</code>)</h2>
+      <pre><code>import { OxPageViewer } from "oxpage/react";
+
+export function Preview({ file }: { file: File | null }) {
+  return &lt;OxPageViewer src={file} worker fonts={["/fonts/NotoSansSC-Regular.ttf"]} style={{ height: 680 }} /&gt;;
+}</code></pre>
+
+      <h2>Vue 3 &amp; Nuxt 3 (<code>oxpage/vue</code>)</h2>
+      <pre><code>&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+import { OxPageViewer } from "oxpage/vue";
+const file = ref&lt;File | null&gt;(null);
+const page = ref(0);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OxPageViewer v-model:page="page" :src="file" worker style="height: 680px" /&gt;
+&lt;/template&gt;</code></pre>
+
+      <h2>Svelte 4/5 (<code>oxpage/svelte</code>) &amp; Web Component (<code>oxpage/element</code>)</h2>
+      <pre><code>&lt;!-- Svelte 5 --&gt;
+&lt;script lang="ts"&gt;
+  import { oxpageViewer } from "oxpage/svelte";
+  let file = $state&lt;File | null&gt;(null);
+&lt;/script&gt;
+&lt;div use:oxpageViewer={{ src: file, worker: true }} /&gt;
+
+&lt;!-- Web Component (Angular / Solid / Astro / HTMX / HTML) --&gt;
+&lt;script type="module"&gt;
+  import { defineOxPageElement } from "oxpage/element";
+  defineOxPageElement();
+&lt;/script&gt;
+&lt;oxpage-viewer src="/samples/report.docx" style="height: 680px"&gt;&lt;/oxpage-viewer&gt;</code></pre>
+
+      <p style="margin-top:28px;">
+        <a class="cta" href="/">Try Live WASM Playground</a>
+        <a class="cta sec" href="/#docs/frameworks">Interactive Framework Docs</a>
+        <a class="cta sec" href="https://www.npmjs.com/package/oxpage">View on npm</a>
+      </p>
+    </main>
+    <footer>oxpage v0.9.0 · MIT OR Apache-2.0 · <a href="/">oxpage.cc</a> · <a href="https://github.com/oxpage/oxpage">github.com/oxpage/oxpage</a></footer>
+  </body>
+</html>

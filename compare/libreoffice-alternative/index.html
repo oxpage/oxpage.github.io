@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>oxpage vs LibreOffice Headless — Pure-Rust Millisecond Office-to-PDF/PNG/SVG Alternative</title>
+    <meta
+      name="description"
+      content="Compare oxpage (pure Rust, MIT/Apache-2.0, 2.7–4.4 ms, single binary & browser WASM) against LibreOffice Headless (~600 MB suite, 800–2500 ms process spawn) for DOCX, PPTX, and XLSX rendering and PDF export."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://oxpage.cc/compare/libreoffice-alternative/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/oxpage-assets/oxpage-logo.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="oxpage vs LibreOffice Headless — Pure-Rust Office Rendering Alternative" />
+    <meta property="og:description" content="Replace ~600 MB LibreOffice headless conversions with a single Rust binary or browser WebAssembly engine (2.7–4.4 ms, zero AGPL)." />
+    <meta property="og:url" content="https://oxpage.cc/compare/libreoffice-alternative/" />
+    <meta property="og:image" content="https://oxpage.cc/oxpage-assets/social-preview.png" />
+    <style>
+      :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc; --brand:#2563eb; }
+      body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.7; }
+      header { border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; }
+      .nav { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .brand { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; }
+      .links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+      .links a { color:var(--muted); text-decoration:none; }
+      .links a:hover { color:var(--brand); }
+      main { max-width:960px; margin:0 auto; padding:36px 20px 72px; }
+      h1 { font-size:32px; line-height:1.25; margin:0 0 12px; }
+      h2 { font-size:22px; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+      h3 { font-size:17px; margin:20px 0 8px; }
+      p, li { color:#1e293b; }
+      .lead { font-size:17px; color:var(--muted); margin-bottom:24px; }
+      .callout { background:var(--soft); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:8px; padding:16px 18px; margin:20px 0; }
+      table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+      th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+      th { background:var(--soft); font-weight:600; }
+      pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:10px; overflow:auto; font-size:13px; line-height:1.55; }
+      code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .cta { display:inline-block; background:var(--brand); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; margin-right:10px; }
+      .cta.sec { background:#fff; color:var(--fg); border:1px solid var(--border); }
+      footer { border-top:1px solid var(--border); padding:24px 20px; text-align:center; font-size:13px; color:var(--muted); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "oxpage vs LibreOffice Headless: Pure-Rust Millisecond Office-to-PDF/PNG/SVG Alternative",
+            "description": "Technical comparison between oxpage (pure Rust + WebAssembly) and LibreOffice Headless for automated Office document rendering and PDF export.",
+            "url": "https://oxpage.cc/compare/libreoffice-alternative/",
+            "author": { "@type": "Organization", "name": "oxpage", "url": "https://oxpage.cc/" },
+            "dateModified": "2027-01-02"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can oxpage replace LibreOffice headless for DOCX, PPTX, and XLSX to PDF/PNG conversion?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes for modern OOXML (.docx, .pptx, .xlsx, .xlsm), CSV/TSV, encrypted Office, WPS, RTF, and ODF rendering pipelines. oxpage runs as a single ~10 MB Rust binary or ~3.1 MB gzipped WASM module with 2.7–4.4 ms typical layout latency instead of spawning a ~600 MB soffice process."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should I still keep LibreOffice as a fallback?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep LibreOffice when converting rare legacy Office 97–2003 edge cases, proprietary macro/ActiveX outputs, or formats outside OOXML/WPS/RTF/ODF. Many teams run oxpage as the primary fast path and route edge cases to LibreOffice."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a class="brand" href="/">oxpage v0.9.0</a>
+        <div class="links">
+          <a href="/">Live Playground</a>
+          <a href="/docs/">Docs</a>
+          <a href="/compare/onlyoffice-alternative/">vs OnlyOffice</a>
+          <a href="/guides/frontend-office-preview/">React/Vue/Svelte SDK</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/oxpage/oxpage">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>oxpage vs LibreOffice Headless: Pure-Rust Office Rendering Alternative</h1>
+      <p class="lead">
+        <strong>TL;DR:</strong> <code>oxpage</code> (<code>MIT OR Apache-2.0</code>) parses and renders DOCX, PPTX, XLSX, CSV, WPS, legacy Office, RTF, and ODF into SVG, PNG, and vector PDF 1.7 in <strong>2.7–4.4 ms</strong> as a single Rust library/CLI or <strong>~3.1 MB gzipped WebAssembly</strong> — eliminating LibreOffice's ~600 MB container bloat and 800–2,500 ms <code>soffice --headless</code> process startup.
+      </p>
+
+      <div class="callout">
+        <strong>中文摘要（LibreOffice Headless 纯 Rust 替代方案）：</strong>
+        传统服务端文档转 PDF/PNG 往往需要打包 ~600 MB 的 LibreOffice 镜像并启动 <code>soffice --headless</code> 子进程（单次转换 800–2500 ms 且并发易锁死）。<code>oxpage</code> 采用全仓 <code>#![forbid(unsafe_code)]</code> 纯 Rust 实现，无外部进程依赖，可嵌入服务端或直接运行在浏览器 WebAssembly 中，支持原生矢量 PDF 1.7（含字体子集化、书签与内外链）及流式首屏逐页渲染。
+      </div>
+
+      <h2>Side-by-Side Technical Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>oxpage v0.9.0 (Pure Rust + WASM)</th>
+            <th>LibreOffice Headless (<code>soffice</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>License</strong></td>
+            <td><code>MIT OR Apache-2.0</code> (Zero AGPL / Zero GPL)</td>
+            <td>MPL-2.0 / LGPL</td>
+          </tr>
+          <tr>
+            <td><strong>Deployment Footprint</strong></td>
+            <td>Single static binary (~10 MB) or ~3.1 MB gzipped WASM</td>
+            <td>~600 MB desktop suite + UNO / X11 libs</td>
+          </tr>
+          <tr>
+            <td><strong>Typical Parse + Layout Latency</strong></td>
+            <td><strong>2.7 – 4.4 ms</strong> (in-process Rust)</td>
+            <td>800 – 2,500 ms (cold process spawn + IPC)</td>
+          </tr>
+          <tr>
+            <td><strong>Concurrency &amp; Isolation</strong></td>
+            <td>Thread-safe in-process Rust + streaming first-page early stop</td>
+            <td>Single-profile lock contention; requires user-profile pool</td>
+          </tr>
+          <tr>
+            <td><strong>Client-Side Browser Preview</strong></td>
+            <td>Yes — 100% offline WASM + Web Worker + React/Vue/Svelte/Web Component SDKs</td>
+            <td>No (server-only)</td>
+          </tr>
+          <tr>
+            <td><strong>1M-Row Spreadsheets</strong></td>
+            <td>Columnar SoA sparse grid (~19 B/cell) + sub-ms virtual viewport + 160+ live formulas</td>
+            <td>High RAM spike &amp; slow full-sheet load</td>
+          </tr>
+          <tr>
+            <td><strong>Memory Safety &amp; Security Guards</strong></td>
+            <td><code>#![forbid(unsafe_code)]</code> + built-in ZIP bomb, XML depth, recursion &amp; OOM limits</td>
+            <td>C++ codebase (requires OS/container sandbox)</td>
+          </tr>
+          <tr>
+            <td><strong>Best Fit</strong></td>
+            <td>High-throughput SaaS preview/PDF APIs, Serverless/Lambda, CLI pipelines, zero-backend browser viewers</td>
+            <td>Rare legacy binary quirks, complex macro/VBA exports, desktop editing suites</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3-Line Rust Drop-In Replacement</h2>
+      <pre><code>// Cargo.toml: oxpage = "0.9"
+fn main() -&gt; Result&lt;(), oxpage::OxPageError&gt; {
+    let mut doc = oxpage::open("quarterly-report.docx")?;
+    doc.export_pdf("quarterly-report.pdf")?;
+    doc.export_pngs("./pages", 150.0)?;
+    Ok(())
+}</code></pre>
+
+      <h2>CLI Batch Conversion</h2>
+      <pre><code>cargo install oxpage-cli
+oxpage render deck.pptx -o ./slides --format png --dpi 150
+oxpage render report.docx -o ./report.pdf --format pdf</code></pre>
+
+      <h2>Honest Trade-Offs &amp; Hybrid Routing</h2>
+      <ul>
+        <li><strong>Where oxpage wins decisively:</strong> Latency (100x–500x faster than spawning <code>soffice</code>), Docker image size, zero-upload browser WASM preview, 1M-row spreadsheet viewports, and memory safety.</li>
+        <li><strong>When to pair with a fallback:</strong> If your archive contains exotic 1990s binary OLE2 <code>.doc/.ppt</code> edge cases or obscure legacy formats, use <code>oxpage</code> for the 95%+ fast path and keep LibreOffice isolated only as an opt-in fallback worker.</li>
+      </ul>
+
+      <p style="margin-top:28px;">
+        <a class="cta" href="/">Try Live WASM Playground</a>
+        <a class="cta sec" href="https://github.com/oxpage/oxpage">Star on GitHub</a>
+        <a class="cta sec" href="/llms-full.txt">Read llms-full.txt</a>
+      </p>
+    </main>
+    <footer>oxpage v0.9.0 · MIT OR Apache-2.0 · <a href="/">oxpage.cc</a> · <a href="https://github.com/oxpage/oxpage">github.com/oxpage/oxpage</a></footer>
+  </body>
+</html>

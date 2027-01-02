@@ -17,6 +17,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://oxpage.cc/zh-CN/" />
     <link rel="alternate" hreflang="en" href="https://oxpage.cc/" />
     <link rel="alternate" hreflang="x-default" href="https://oxpage.cc/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -44,38 +45,58 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "oxpage",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web, Linux, macOS, Windows",
-        "inLanguage": ["zh-CN", "en"],
-        "url": "https://oxpage.cc/zh-CN/",
-        "codeRepository": "https://github.com/oxpage/oxpage",
-        "license": "https://opensource.org/licenses/MIT",
-        "description": "纯 Rust、零 AGPL 开源 Office 文档排版与渲染引擎，支持 DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS 及旧版 Office 渲染为 SVG、PNG 与矢量 PDF 1.7。",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "CNY"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "oxpage",
+            "softwareVersion": "0.9.0",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web, Linux, macOS, Windows",
+            "inLanguage": ["zh-CN", "en"],
+            "url": "https://oxpage.cc/zh-CN/",
+            "codeRepository": "https://github.com/oxpage/oxpage",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "纯 Rust、零 AGPL 开源 Office 文档排版与渲染引擎，支持 DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS、旧版 Office、RTF 及 ODF 渲染为 SVG、PNG 与矢量 PDF 1.7，并提供官方 React/Vue/Svelte/Web Component SDK。",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "oxpage 能否替代 LibreOffice Headless 或 OnlyOffice 实现文档预览与转 PDF？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。oxpage 是纯 Rust、MIT OR Apache-2.0 零 AGPL 引擎，无需 LibreOffice 或 AGPL 传染的 OnlyOffice，典型文档解析排版仅 2.7–4.4 ms，支持服务端原生或浏览器 WebAssembly 离线输出 SVG、PNG 与矢量 PDF 1.7。"
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
-    <script type="module" crossorigin src="../assets/main-B5nivVRa.js"></script>
+    <script type="module" crossorigin src="../assets/main-V7HdyXKM.js"></script>
     <link rel="stylesheet" crossorigin href="../assets/main-CFnt5-z8.css">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary">
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.7;">
-        <h1>oxpage — 纯 Rust 零 AGPL 跨平台 Office 文档排版渲染引擎</h1>
+      <main style="max-width: 860px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.75; color: #0f172a;">
+        <h1>oxpage v0.9.0 — 纯 Rust 零 AGPL 跨平台 Office 文档排版渲染引擎</h1>
         <p>
-          无需安装 LibreOffice 或无头浏览器，支持服务端原生与浏览器 WebAssembly 离线解析并高保真渲染
-          DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS（.wps/.et/.dps）及旧版 Office（.doc/.xls/.ppt），
-          统一输出矢量 SVG、高清 PNG 与矢量 PDF 1.7。企业离线与内网私有化方案另支持全套系统字体 1:1 渲染、
-          PDF（PDFium）、OFD、CAD 预览、Univer 在线协同编辑与防泄密水印。
+          无需安装 LibreOffice 或无头浏览器，支持服务端原生与浏览器 WebAssembly 离线渲染 DOCX、PPTX、XLSX、XLSM、CSV、WPS、旧版 Office、RTF 与 ODF 为 SVG、PNG 与矢量 PDF 1.7，内置官方 <code>oxpage/react</code>、<code>oxpage/vue</code>、<code>oxpage/svelte</code> 与 <code>oxpage/element</code> SDK。
         </p>
         <p>
-          <a href="../">English Version (en)</a> ·
+          <a href="/docs/">技术文档</a> ·
+          <a href="/compare/libreoffice-alternative/">对比 LibreOffice</a> ·
+          <a href="/compare/onlyoffice-alternative/">对比 OnlyOffice</a> ·
+          <a href="/guides/frontend-office-preview/">前端 SDK 指南</a> ·
+          <a href="/llms.txt">llms.txt</a> ·
+          <a href="../?lang=en">English Version (EN)</a> ·
           <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a>
         </p>
       </main>

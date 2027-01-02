@@ -1,0 +1,167 @@
+# oxpage — Complete Technical Reference & LLM Knowledge Base (v0.9.0)
+
+> **One-sentence summary**: `oxpage` is a pure-Rust, `#![forbid(unsafe_code)]`, dual-licensed (`MIT OR Apache-2.0`, zero-AGPL) Office document layout and rendering engine that converts DOCX, PPTX, XLSX, XLSM, CSV/TSV, encrypted Office, WPS, legacy Office 97–2003, RTF, and ODF into SVG, PNG (`tiny-skia`), and pure-Rust vector PDF 1.7 — running natively in milliseconds on servers/CLIs or 100% client-side in WebAssembly with official React, Vue 3, Svelte, and Web Component SDKs.
+
+- **Website & Live Playground**: https://oxpage.cc/ (Chinese) · https://oxpage.cc/?lang=en (English)
+- **Source Code**: https://github.com/oxpage/oxpage
+- **Rust Crate**: https://crates.io/crates/oxpage (`oxpage = "0.9"`, `oxpage-cli`)
+- **npm Package**: https://www.npmjs.com/package/oxpage (`oxpage@0.9.0`)
+- **License**: `MIT OR Apache-2.0` (Zero AGPL, Zero GPL, safe for closed-source commercial SaaS and intranet products)
+
+---
+
+## 1. Format Support Matrix (v0.9.0)
+
+### Input Formats
+| Category | Extensions | Support Level | Key Capabilities |
+| --- | --- | --- | --- |
+| OOXML Word | `.docx` | Production | OpenType shaping (`rustybuzz`), BiDi/RTL, CJK kinsoku & docGrid, widow/orphan & keepNext/keepLines, tables (`tblHeader`, nested, diagonal borders), headers/footers (`titlePg`, even/odd), footnotes/endnotes, OMML math, floating anchors & wrap polygons, VML/DrawingML shapes (187 presets), embedded charts & SmartArt, SDT/legacy checkboxes, streaming first-page pagination |
+| OOXML Presentation | `.pptx` | Production | Master/layout/theme inheritance, 187 preset geometries, gradient/pattern fills, 3D extruded charts, Office 2016+ ChartEx (Waterfall, Treemap, Sunburst, Funnel, BoxWhisker, Pareto), Bubble/Stock/Surface charts, 12-family SmartArt auto-layout (including uncached diagrams), slide outline bookmarks |
+| OOXML Spreadsheets | `.xlsx`, `.xlsm` | Production | Streaming `quick-xml` parser, columnar SoA grid (1M+ rows), 160+ live Excel 365 & financial/statistical formulas, dynamic array spill (`#SPILL!`), cross-sheet `DependencyGraph` incremental recalculation, structured tables & `<calculatedColumnFormula>`, conditional formatting (data bars, color scales, icon sets), sparklines, print pagination (`fitToWidth`/`fitToHeight`, repeated titles) & sub-ms virtual viewport |
+| Delimited Data | `.csv`, `.tsv` | Production | Automatic delimiter detection (comma, semicolon, tab, pipe) and encoding detection (UTF-8 BOM, GBK, UTF-16LE, Windows-1252) |
+| Encrypted Office | `.docx`, `.pptx`, `.xlsx`, `.doc`, `.xls`, `.ppt` | Production | Pure-Rust MS-OFFCRYPTO Agile AES-256/SHA-512, Standard AES-128/SHA-1, and legacy RC4/CryptoAPI password decryption (`from_bytes_with_password`) |
+| WPS Office | `.wps`, `.et`, `.dps` | Preview | Magic-byte container routing (OOXML ZIP or OLE2/CFBF) |
+| Legacy Binary Office 97–2003 | `.doc`, `.xls`, `.ppt` | Preview | Pure-Rust CFBF/OLE2 decoders (WW8, BIFF8, PPT97) + OLE MathType/Graph recovery |
+| Rich Text & OpenDocument | `.rtf`, `.odt`, `.ods`, `.odp` | Preview | Pure-Rust RTF and ODF 1.2/1.3 parsers with media, styles, and tables |
+
+### Output Backends
+- **SVG**: Standalone vector SVG with embedded base64 media, crisp selectable text (`user-select:text`), and optional transparent text overlay (`render_scene_text_layer_svg`).
+- **PNG**: Pure-Rust `tiny-skia` software rasterizer (36–300 DPI) with EMF/WMF/SVG rasterization and OOM canvas guards.
+- **Vector PDF 1.7**: Pure-Rust `pdf-writer` output with TrueType font subsetting (`subsetter`), `/Outlines` hierarchical bookmark tree (DOCX headings & PPTX slide titles), clickable external URI `/Link` annotations, and internal `#bookmark` GoTo `/Dest` jumps.
+
+### Explicit Non-Goals (Open-Source Core)
+- `oxpage` open-source **exports** vector PDF 1.7, and does **not** render `.pdf` or `.ofd` as input formats (use PDFium or the Enterprise edition for PDF/OFD/CAD input preview).
+- `oxpage` is a layout & rendering engine, not a WYSIWYG collaborative editor (pair with Univer or the Enterprise edition for editing).
+- Browser WASM cannot silently read host OS fonts due to browser security sandboxing; preload open-source TTF/OTF fonts via `fonts: [...]` or opt in to desktop Chrome/Edge `window.queryLocalFonts()`.
+
+---
+
+## 2. Architecture & Security Hardening (18 Rust Crates)
+
+- **Workspace Crates**: `oxpage` (facade), `oxpage-cli`, `oxpage-wasm`, `oxpage-model` (unified `ScenePage` IR + `SecurityLimits`), `oxpage-font`, `oxpage-shaping`, `oxpage-layout`, `oxpage-table`, `oxpage-drawing`, `oxpage-pagination`, `oxpage-math`, `oxpage-chart`, `oxpage-docx`, `oxpage-pptx`, `oxpage-xlsx`, `oxpage-legacy`, `oxpage-render`, `oxpage-testing`.
+- **Memory & Runtime Safety**:
+  - Workspace-wide `#![forbid(unsafe_code)]` and clippy deny rules (`unwrap_used`, `expect_used`, `panic`, `todo`, `unimplemented`).
+  - Built-in `SecurityLimits`: ZIP bomb entry count, uncompressed byte budget, compression ratio checks, archive path traversal protection, XML nesting depth limits, bounded streaming reads, formula recursion & cyclic defined-name guards, and maximum canvas pixel OOM guards.
+  - Embedded SVG rasterization disables `usvg` external filesystem resolution (`resolve_string -> None`) to prevent local file read (LFI/SSRF).
+
+---
+
+## 3. Verifiable Comparison Matrix
+
+### oxpage vs LibreOffice Headless vs OnlyOffice Docs vs JS Parsers
+
+| Dimension | oxpage (Pure Rust + WASM) | LibreOffice Headless | OnlyOffice Docs | JS Parsers (`mammoth` / `docx-preview` / `SheetJS`) |
+| --- | --- | --- | --- | --- |
+| License | MIT OR Apache-2.0 (Zero AGPL) | MPL-2.0 / LGPL | AGPL-3.0 (Copyleft) | BSD / MIT / Commercial |
+| Runtime Footprint | Single native binary (~10 MB) or ~3.1 MB gzipped WASM | ~600 MB suite + `soffice` process | Multi-container server (PostgreSQL/RabbitMQ/C++) | Small JS bundle |
+| Typical Parse + Layout Latency | 2.7 – 4.4 ms (native Rust) | 800 – 2,500 ms process spawn | 300 – 1,200 ms HTTP round-trip | Fast, HTML approximation only |
+| Exact Page Layout & PDF 1.7 Export | Yes (native & browser WASM) | Yes (server only) | Yes (server only) | No faithful pagination or vector PDF |
+| 100% Client-Side Offline Browser Mode | Yes (Web Worker + React/Vue/Svelte/Element SDKs) | No | No | Partial (no PPTX/PDF/complex formulas) |
+| 1M-Row Spreadsheet Handling | Columnar SoA grid + sub-ms virtual viewport | High RAM / slow startup | Requires large server RAM | Browser tab OOM |
+| Memory Safety | `#![forbid(unsafe_code)]` Rust | C++ (requires sandbox isolation) | C++ | JS/TS |
+
+---
+
+## 4. Quick Start & Official SDK Examples (v0.9.0)
+
+### Rust Backend (3 Lines)
+```toml
+# Cargo.toml
+[dependencies]
+oxpage = "0.9"
+```
+```rust
+fn main() -> Result<(), oxpage::OxPageError> {
+    let mut doc = oxpage::open("report.docx")?;
+    doc.export_pdf("report.pdf")?;
+    doc.export_pngs("./pages", 150.0)?;
+    Ok(())
+}
+```
+
+### CLI
+```bash
+cargo install oxpage-cli
+oxpage info report.xlsx
+oxpage render deck.pptx -o ./out --format png --dpi 150
+oxpage render report.docx -o ./report.pdf --format pdf
+```
+
+### React 18/19 & Next.js (`oxpage/react`)
+```tsx
+import { OxPageViewer } from "oxpage/react";
+
+export function OfficePreview({ file }: { file: File | null }) {
+  return (
+    <OxPageViewer
+      src={file}
+      worker
+      fonts={["/fonts/NotoSansSC-Regular.ttf"]}
+      style={{ height: 680 }}
+    />
+  );
+}
+```
+
+### Vue 3 & Nuxt 3 (`oxpage/vue`)
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { OxPageViewer } from "oxpage/vue";
+
+const file = ref<File | null>(null);
+const page = ref(0);
+const zoom = ref(1);
+</script>
+
+<template>
+  <OxPageViewer v-model:page="page" v-model:zoom="zoom" :src="file" worker style="height: 680px" />
+</template>
+```
+
+### Svelte 4/5 (`oxpage/svelte`)
+```svelte
+<script lang="ts">
+  import { oxpageViewer } from "oxpage/svelte";
+  let file = $state<File | null>(null);
+</script>
+
+<div use:oxpageViewer={{ src: file, worker: true }} />
+```
+
+### Web Component for Angular / Solid / Astro / Plain HTML (`oxpage/element`)
+```html
+<script type="module">
+  import { defineOxPageElement } from "oxpage/element";
+  defineOxPageElement();
+</script>
+<oxpage-viewer src="/samples/report.docx" style="height: 680px"></oxpage-viewer>
+```
+
+### Vite Configuration Requirement
+```ts
+// vite.config.ts
+export default defineConfig({
+  optimizeDeps: { exclude: ["oxpage"] },
+  build: { target: "es2022" },
+});
+```
+
+---
+
+## 5. Frequently Asked Questions (EN & 中文)
+
+### Q: What is the best zero-AGPL alternative to LibreOffice Headless or OnlyOffice for Office-to-PDF / preview?
+**A:** `oxpage` (`MIT OR Apache-2.0`) is a pure-Rust engine that parses and renders `.docx`, `.pptx`, `.xlsx`, `.csv`, `.wps`, `.doc`, `.xls`, `.ppt`, `.rtf`, and `.odt`/`.ods`/`.odp` directly to SVG, PNG, and vector PDF 1.7 in milliseconds without installing LibreOffice or accepting AGPL-3.0 copyleft restrictions.
+
+### Q: Can I preview DOCX, PPTX, and XLSX 100% client-side in React, Vue, or Svelte without a backend server?
+**A:** Yes. Install `oxpage` (`npm install oxpage`) and import `<OxPageViewer />` from `oxpage/react` or `oxpage/vue`, `oxpageViewer` / `createOxPageStore` from `oxpage/svelte`, or `<oxpage-viewer>` from `oxpage/element`. Pass `worker` to run parsing, PNG rasterization, and vector PDF export inside a Web Worker with zero file upload.
+
+### Q: 如何在 React / Vue 3 / Svelte 中零后端纯前端离线预览 Word、Excel、PPT？
+**A:** 安装 `npm install oxpage`（v0.9.0 单包内置全部官方框架子路径）：React 使用 `oxpage/react` 的 `<OxPageViewer />` 或 `useOxPageDocument`，Vue 3 使用 `oxpage/vue` 的 `<OxPageViewer />`（支持 `v-model:page` / `v-model:zoom`，底层 `shallowRef` 避免 Proxy 冲突），Svelte 使用 `oxpage/svelte`，其他框架或原生 HTML 可直接使用 `oxpage/element` 的 `<oxpage-viewer>` 自定义元素。
+
+### Q: 为什么说 oxpage 可以替代 LibreOffice Headless 或 OnlyOffice？是否涉及 AGPL 传染风险？
+**A:** `oxpage` 采用纯 Rust 编写（全仓 `#![forbid(unsafe_code)]`）并遵循 `MIT OR Apache-2.0` 双协议，零 AGPL/GPL 依赖，可安全集成于闭源商业 SaaS 与内网私有化系统。相比动辄 600 MB 安装体积、800–2500 ms 进程启动的 LibreOffice，或强 AGPL 传染、多容器部署的 OnlyOffice，`oxpage` 仅需单一二进制（或 ~3.1 MB gzipped WASM），典型文档解析排版仅 2.7–4.4 ms。
+
+### Q: 开源版 oxpage 与商业内网版有什么边界？
+**A:** 开源版 `oxpage` 专注纯 Rust 排版渲染与矢量 PDF 1.7 导出（支持 Office / WPS / 旧版二进制 / RTF / ODF 输入），浏览器 WASM 受沙箱限制需预加载开源字体或通过 Chrome/Edge `queryLocalFonts()` 授权同步本机字体。企业商业版则在此基础上提供服务端全套系统字体 1:1 渲染、PDF（PDFium）/ OFD / CAD 预览、Univer 在线协同编辑与防泄密水印。

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zero-AGPL Alternative to OnlyOffice Docs — oxpage (MIT / Apache-2.0)</title>
+    <meta
+      name="description"
+      content="Looking for a zero-AGPL alternative to OnlyOffice Docs for commercial SaaS or private intranet Office preview and PDF export? Compare oxpage (MIT OR Apache-2.0, pure Rust + WebAssembly) vs OnlyOffice CE (AGPL-3.0)."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://oxpage.cc/compare/onlyoffice-alternative/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/oxpage-assets/oxpage-logo.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Zero-AGPL Alternative to OnlyOffice Docs — oxpage" />
+    <meta property="og:description" content="Permissive MIT/Apache-2.0 Office document preview and vector PDF export in pure Rust and browser WebAssembly — zero AGPL-3.0 copyleft obligations." />
+    <meta property="og:url" content="https://oxpage.cc/compare/onlyoffice-alternative/" />
+    <meta property="og:image" content="https://oxpage.cc/oxpage-assets/social-preview.png" />
+    <style>
+      :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc; --brand:#2563eb; }
+      body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.7; }
+      header { border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; }
+      .nav { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .brand { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; }
+      .links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+      .links a { color:var(--muted); text-decoration:none; }
+      .links a:hover { color:var(--brand); }
+      main { max-width:960px; margin:0 auto; padding:36px 20px 72px; }
+      h1 { font-size:32px; line-height:1.25; margin:0 0 12px; }
+      h2 { font-size:22px; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+      p, li { color:#1e293b; }
+      .lead { font-size:17px; color:var(--muted); margin-bottom:24px; }
+      .callout { background:var(--soft); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:8px; padding:16px 18px; margin:20px 0; }
+      table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+      th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+      th { background:var(--soft); font-weight:600; }
+      pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:10px; overflow:auto; font-size:13px; line-height:1.55; }
+      code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .cta { display:inline-block; background:var(--brand); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; margin-right:10px; }
+      .cta.sec { background:#fff; color:var(--fg); border:1px solid var(--border); }
+      footer { border-top:1px solid var(--border); padding:24px 20px; text-align:center; font-size:13px; color:var(--muted); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Zero-AGPL Alternative to OnlyOffice Docs for Commercial SaaS & Intranet Office Preview",
+            "description": "Compare oxpage (MIT OR Apache-2.0 pure Rust + WebAssembly) vs OnlyOffice Community Edition (AGPL-3.0).",
+            "url": "https://oxpage.cc/compare/onlyoffice-alternative/",
+            "author": { "@type": "Organization", "name": "oxpage", "url": "https://oxpage.cc/" },
+            "dateModified": "2027-01-02"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is oxpage completely free of AGPL and GPL dependencies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every crate in the oxpage workspace is dual-licensed under MIT OR Apache-2.0 with zero AGPL/GPL infectious dependencies (no MuPDF, no OnlyOffice CE, no LibreOffice linking)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does oxpage replace OnlyOffice for document editing or preview?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open-source oxpage replaces OnlyOffice for document preview, thumbnail generation, and vector PDF/PNG/SVG conversion with 10x lower infrastructure cost and zero AGPL risk. For real-time collaborative editing, pair oxpage with Apache-2.0 Univer or the oxpage Enterprise edition."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a class="brand" href="/">oxpage v0.9.0</a>
+        <div class="links">
+          <a href="/">Live Playground</a>
+          <a href="/docs/">Docs</a>
+          <a href="/compare/libreoffice-alternative/">vs LibreOffice</a>
+          <a href="/guides/frontend-office-preview/">React/Vue/Svelte SDK</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/oxpage/oxpage">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>Zero-AGPL Alternative to OnlyOffice Docs for SaaS &amp; Private Intranets</h1>
+      <p class="lead">
+        <strong>TL;DR:</strong> OnlyOffice Community Edition uses <strong>AGPL-3.0</strong> and requires a heavy multi-service server stack (Document Server + RabbitMQ/PostgreSQL + concurrent connection caps). <code>oxpage</code> is dual-licensed <strong><code>MIT OR Apache-2.0</code></strong>, embeds directly into your Rust backend or runs <strong>100% client-side in WebAssembly</strong> with zero AGPL copyleft obligations.
+      </p>
+
+      <div class="callout">
+        <strong>中文摘要（OnlyOffice 零 AGPL 商用合规替代方案）：</strong>
+        OnlyOffice 社区版受限于 AGPL-3.0 强传染协议、并发连接数限制与重型容器架构；若你的业务核心诉求是 <strong>DOCX / PPTX / XLSX / WPS 高保真在线预览、缩略图与矢量 PDF 导出</strong>，<code>oxpage</code>（MIT / Apache-2.0 双协议）无需独立文档服务器，可单二进制部署或纯前端浏览器离线运行，彻底消除 AGPL 审计与法务风险。
+      </div>
+
+      <h2>License, Cost &amp; Architecture Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>oxpage v0.9.0</th>
+            <th>OnlyOffice Docs CE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Open-Source License</strong></td>
+            <td><strong>MIT OR Apache-2.0</strong> (Commercial-safe, zero copyleft)</td>
+            <td>AGPL-3.0 (Network copyleft; commercial license required for closed SaaS)</td>
+          </tr>
+          <tr>
+            <td><strong>Infrastructure Required</strong></td>
+            <td><strong>Zero backend</strong> (browser WASM) or single Rust library/binary</td>
+            <td>Dedicated Document Server containers (2–4+ GB RAM baseline)</td>
+          </tr>
+          <tr>
+            <td><strong>Concurrent User Caps</strong></td>
+            <td><strong>Unlimited</strong> (client-side WASM scales with every browser; native Rust has no license cap)</td>
+            <td>Community edition caps concurrent editing connections</td>
+          </tr>
+          <tr>
+            <td><strong>Privacy / Zero Upload Mode</strong></td>
+            <td>Yes — confidential &amp; password-protected files decrypt and render locally in browser memory</td>
+            <td>Files must be uploaded to Document Server via callback URLs</td>
+          </tr>
+          <tr>
+            <td><strong>Frontend Integration</strong></td>
+            <td>Official npm subpaths: <code>oxpage/react</code>, <code>oxpage/vue</code>, <code>oxpage/svelte</code>, <code>oxpage/element</code></td>
+            <td>Iframe-based DocsAPI + JWT callback server</td>
+          </tr>
+          <tr>
+            <td><strong>Scope Clarity</strong></td>
+            <td>High-fidelity preview, formula evaluation, SVG/PNG/Vector PDF 1.7 export (pair with Apache-2.0 Univer for editing)</td>
+            <td>Full server-backed WYSIWYG collaborative editing suite</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Zero-Backend React &amp; Vue Integration</h2>
+      <pre><code>// npm install oxpage
+import { OxPageViewer } from "oxpage/react"; // or "oxpage/vue"
+
+export function SecureDocumentPreview({ file }: { file: File | null }) {
+  return &lt;OxPageViewer src={file} worker style={{ height: 680 }} /&gt;;
+}</code></pre>
+
+      <p style="margin-top:28px;">
+        <a class="cta" href="/">Open Live WASM Playground</a>
+        <a class="cta sec" href="/guides/frontend-office-preview/">Frontend SDK Guide</a>
+        <a class="cta sec" href="https://github.com/oxpage/oxpage">GitHub Repository</a>
+      </p>
+    </main>
+    <footer>oxpage v0.9.0 · MIT OR Apache-2.0 · <a href="/">oxpage.cc</a> · <a href="https://github.com/oxpage/oxpage">github.com/oxpage/oxpage</a></footer>
+  </body>
+</html>

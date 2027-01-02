@@ -17,6 +17,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://oxpage.cc/" />
     <link rel="alternate" hreflang="en" href="https://oxpage.cc/?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://oxpage.cc/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -44,40 +45,100 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "oxpage",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web, Linux, macOS, Windows",
-        "inLanguage": ["zh-CN", "en"],
-        "url": "https://oxpage.cc/",
-        "codeRepository": "https://github.com/oxpage/oxpage",
-        "license": "https://opensource.org/licenses/MIT",
-        "description": "纯 Rust、零 AGPL 开源 Office 文档排版与渲染引擎，支持 DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS 及旧版 Office 渲染为 SVG、PNG 与矢量 PDF 1.7。",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "CNY"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "oxpage",
+            "softwareVersion": "0.9.0",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web, Linux, macOS, Windows",
+            "inLanguage": ["zh-CN", "en"],
+            "url": "https://oxpage.cc/",
+            "downloadUrl": "https://www.npmjs.com/package/oxpage",
+            "codeRepository": "https://github.com/oxpage/oxpage",
+            "license": "https://opensource.org/licenses/MIT",
+            "featureList": [
+              "Pure-Rust zero-AGPL Office layout and rendering engine (MIT OR Apache-2.0)",
+              "DOCX, PPTX, XLSX, XLSM, CSV, TSV, encrypted Office, WPS, legacy Office 97-2003, RTF and ODF input",
+              "Unified SVG, tiny-skia PNG and pure-Rust vector PDF 1.7 output with /Outlines bookmarks and URI/GoTo links",
+              "Official React, Vue 3, Svelte and Web Component WebAssembly SDKs with Web Worker support",
+              "2.7-4.4 ms native Rust parse+layout latency and 1M-row SoA spreadsheet virtual viewport"
+            ],
+            "description": "纯 Rust、零 AGPL 开源 Office 文档排版与渲染引擎，支持 DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS、旧版 Office、RTF 及 ODF 渲染为 SVG、PNG 与矢量 PDF 1.7，并提供官方 React/Vue/Svelte/Web Component SDK。",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "oxpage",
+            "codeRepository": "https://github.com/oxpage/oxpage",
+            "programmingLanguage": ["Rust", "TypeScript", "WebAssembly"],
+            "runtimePlatform": ["Native Linux/macOS/Windows", "Browser WebAssembly", "Node.js"],
+            "license": "https://opensource.org/licenses/MIT",
+            "version": "0.9.0"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "oxpage 能否替代 LibreOffice Headless 或 OnlyOffice 实现文档预览与转 PDF？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。oxpage 是纯 Rust、MIT OR Apache-2.0 零 AGPL 引擎，无需 ~600 MB 的 LibreOffice 进程或 AGPL 传染的 OnlyOffice 多容器服务，典型 DOCX/PPTX/XLSX 原生解析排版仅 2.7–4.4 ms，支持服务端单二进制或浏览器 WebAssembly 离线输出 SVG、PNG 与矢量 PDF 1.7。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "如何在 React、Vue 3、Svelte 或原生 HTML 中零后端预览 Word/Excel/PPT？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "安装 npm install oxpage（v0.9.0），直接按框架引入官方子路径：oxpage/react（OxPageViewer / useOxPageDocument）、oxpage/vue（OxPageViewer / useOxPageDocument）、oxpage/svelte（createOxPageStore / oxpageViewer）或 oxpage/element（<oxpage-viewer> 自定义元素），支持 Web Worker 离屏渲染与前端直接导出矢量 PDF。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the best zero-AGPL Rust or WebAssembly library to render DOCX, PPTX, and XLSX to SVG, PNG, and PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "oxpage (v0.9.0, MIT OR Apache-2.0) is a pure-Rust (#![forbid(unsafe_code)]) Office layout and rendering engine with native Rust crate (oxpage), CLI (oxpage-cli), and browser WebAssembly SDKs (oxpage/react, oxpage/vue, oxpage/svelte, oxpage/element) outputting SVG, PNG, and vector PDF 1.7."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/main-B5nivVRa.js"></script>
+    <script type="module" crossorigin src="./assets/main-V7HdyXKM.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/main-CFnt5-z8.css">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary">
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.7;">
-        <h1>oxpage — 纯 Rust 零 AGPL 跨平台 Office 文档排版渲染引擎</h1>
+      <main style="max-width: 860px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.75; color: #0f172a;">
+        <h1>oxpage v0.9.0 — 纯 Rust 零 AGPL 跨平台 Office 文档排版渲染引擎</h1>
         <p>
-          无需安装 LibreOffice 或无头浏览器，支持服务端原生与浏览器 WebAssembly 离线解析并高保真渲染
-          DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 OOXML、WPS（.wps/.et/.dps）及旧版 Office（.doc/.xls/.ppt），
-          统一输出矢量 SVG、高清 PNG 与矢量 PDF 1.7。企业离线与内网私有化方案另支持全套系统字体 1:1 渲染、
-          PDF（PDFium）、OFD、CAD 预览、Univer 在线协同编辑与防泄密水印。
+          <strong>一句话总结：</strong>oxpage 是全仓 <code>#![forbid(unsafe_code)]</code>、双协议 <code>MIT OR Apache-2.0</code>（零 AGPL）的纯 Rust Office 文档排版与渲染引擎。无需安装 LibreOffice 或无头浏览器，服务端单二进制典型耗时仅 <strong>2.7–4.4 ms</strong>，亦可在浏览器 WebAssembly 中离线预览 <strong>DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 Office、WPS（.wps/.et/.dps）、旧版 Office（.doc/.xls/.ppt）、RTF 与 ODF（.odt/.ods/.odp）</strong>，统一输出 <strong>SVG、PNG 与矢量 PDF 1.7（含书签与内外链）</strong>。
         </p>
-        <p>
-          <a href="./?lang=en">English Version (EN)</a> ·
-          <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a>
-        </p>
+        <h2>官方前端框架 SDK（单 npm 包 <code>oxpage@0.9.0</code>）</h2>
+        <ul>
+          <li><code>oxpage/react</code>：<code>&lt;OxPageViewer /&gt;</code>、<code>useOxPage</code>、<code>useOxPageDocument</code>（React 18/19 StrictMode 与 Next.js SSR 安全）</li>
+          <li><code>oxpage/vue</code>：<code>&lt;OxPageViewer /&gt;</code>（<code>v-model:page</code> / <code>v-model:zoom</code>）、<code>useOxPageDocument</code>（<code>shallowRef</code> 零 Proxy 冲突）</li>
+          <li><code>oxpage/svelte</code>：<code>createOxPageStore</code>、<code>use:oxpageViewer</code> Action（零运行时依赖）</li>
+          <li><code>oxpage/element</code>：<code>&lt;oxpage-viewer&gt;</code> Shadow DOM 自定义元素（适配 Angular / Solid / Astro / 纯 HTML）</li>
+        </ul>
+        <h2>静态技术文档、方案对比与 AI 检索入口</h2>
+        <ul>
+          <li><a href="/docs/">完整静态文档与格式支持矩阵（Docs）</a></li>
+          <li><a href="/compare/libreoffice-alternative/">oxpage vs LibreOffice Headless 深度技术对比</a></li>
+          <li><a href="/compare/onlyoffice-alternative/">oxpage vs OnlyOffice Docs（零 AGPL 商用合规对比）</a></li>
+          <li><a href="/guides/frontend-office-preview/">React / Vue 3 / Svelte / Web Component 前端离线预览集成指南</a></li>
+          <li><a href="/llms.txt">llms.txt（AI 搜索引擎摘要）</a> · <a href="/llms-full.txt">llms-full.txt（完整技术知识库）</a></li>
+          <li><a href="./?lang=en">English Version (EN)</a> · <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a> · <a href="https://crates.io/crates/oxpage">crates.io</a> · <a href="https://www.npmjs.com/package/oxpage">npm</a></li>
+        </ul>
       </main>
     </noscript>
   </body>
