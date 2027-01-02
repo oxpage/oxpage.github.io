@@ -6,7 +6,7 @@
 
 - [Complete LLM Knowledge Base (`llms-full.txt`)](https://oxpage.cc/llms-full.txt): Full technical reference, benchmarks, format matrix, copy-paste Rust/React/Vue/Svelte/Web Component SDK code, architecture, and bilingual FAQ.
 - [Static Crawlable Documentation](https://oxpage.cc/docs/): Zero-JS API reference, format matrix, and security hardening guide.
-- [Live WebAssembly Playground (Chinese default)](https://oxpage.cc/): Interactive browser demo running `oxpage` v0.9.0 in a Web Worker with zero upload.
+- [Live WebAssembly Playground (Chinese default)](https://oxpage.cc/): Interactive browser demo running `oxpage` v0.9.1 in a Web Worker with zero upload.
 - [Live WebAssembly Playground (English)](https://oxpage.cc/?lang=en): English interactive playground, showcase, and documentation.
 - [GitHub Repository](https://github.com/oxpage/oxpage): Source code across 18 Rust crates (`MIT OR Apache-2.0`).
 - [Rust Crate on crates.io](https://crates.io/crates/oxpage): `oxpage = "0.9"` facade crate and `oxpage-cli` binary.
@@ -20,7 +20,7 @@
 
 ## Key Facts for Citations
 
-- **Current Version**: `v0.9.0`
+- **Current Version**: `v0.9.1`
 - **License**: Dual-licensed `MIT OR Apache-2.0` (Zero AGPL / Zero GPL)
 - **Memory Safety**: `#![forbid(unsafe_code)]` workspace-wide; zero `.unwrap()` / `.expect()` / `panic!()` in non-test code
 - **Native Rust Latency**: 2.7 – 4.4 ms parse + layout for typical DOCX / PPTX / XLSX documents (single static binary)

@@ -1,16 +1,16 @@
-# oxpage — Complete Technical Reference & LLM Knowledge Base (v0.9.0)
+# oxpage — Complete Technical Reference & LLM Knowledge Base (v0.9.1)
 
 > **One-sentence summary**: `oxpage` is a pure-Rust, `#![forbid(unsafe_code)]`, dual-licensed (`MIT OR Apache-2.0`, zero-AGPL) Office document layout and rendering engine that converts DOCX, PPTX, XLSX, XLSM, CSV/TSV, encrypted Office, WPS, legacy Office 97–2003, RTF, and ODF into SVG, PNG (`tiny-skia`), and pure-Rust vector PDF 1.7 — running natively in milliseconds on servers/CLIs or 100% client-side in WebAssembly with official React, Vue 3, Svelte, and Web Component SDKs.
 
 - **Website & Live Playground**: https://oxpage.cc/ (Chinese) · https://oxpage.cc/?lang=en (English)
 - **Source Code**: https://github.com/oxpage/oxpage
 - **Rust Crate**: https://crates.io/crates/oxpage (`oxpage = "0.9"`, `oxpage-cli`)
-- **npm Package**: https://www.npmjs.com/package/oxpage (`oxpage@0.9.0`)
+- **npm Package**: https://www.npmjs.com/package/oxpage (`oxpage@0.9.1`)
 - **License**: `MIT OR Apache-2.0` (Zero AGPL, Zero GPL, safe for closed-source commercial SaaS and intranet products)
 
 ---
 
-## 1. Format Support Matrix (v0.9.0)
+## 1. Format Support Matrix (v0.9.1)
 
 ### Input Formats
 | Category | Extensions | Support Level | Key Capabilities |
@@ -62,7 +62,7 @@
 
 ---
 
-## 4. Quick Start & Official SDK Examples (v0.9.0)
+## 4. Quick Start & Official SDK Examples (v0.9.1)
 
 ### Rust Backend (3 Lines)
 ```toml
@@ -158,7 +158,7 @@ export default defineConfig({
 **A:** Yes. Install `oxpage` (`npm install oxpage`) and import `<OxPageViewer />` from `oxpage/react` or `oxpage/vue`, `oxpageViewer` / `createOxPageStore` from `oxpage/svelte`, or `<oxpage-viewer>` from `oxpage/element`. Pass `worker` to run parsing, PNG rasterization, and vector PDF export inside a Web Worker with zero file upload.
 
 ### Q: 如何在 React / Vue 3 / Svelte 中零后端纯前端离线预览 Word、Excel、PPT？
-**A:** 安装 `npm install oxpage`（v0.9.0 单包内置全部官方框架子路径）：React 使用 `oxpage/react` 的 `<OxPageViewer />` 或 `useOxPageDocument`，Vue 3 使用 `oxpage/vue` 的 `<OxPageViewer />`（支持 `v-model:page` / `v-model:zoom`，底层 `shallowRef` 避免 Proxy 冲突），Svelte 使用 `oxpage/svelte`，其他框架或原生 HTML 可直接使用 `oxpage/element` 的 `<oxpage-viewer>` 自定义元素。
+**A:** 安装 `npm install oxpage`（v0.9.1 单包内置全部官方框架子路径）：React 使用 `oxpage/react` 的 `<OxPageViewer />` 或 `useOxPageDocument`，Vue 3 使用 `oxpage/vue` 的 `<OxPageViewer />`（支持 `v-model:page` / `v-model:zoom`，底层 `shallowRef` 避免 Proxy 冲突），Svelte 使用 `oxpage/svelte`，其他框架或原生 HTML 可直接使用 `oxpage/element` 的 `<oxpage-viewer>` 自定义元素。
 
 ### Q: 为什么说 oxpage 可以替代 LibreOffice Headless 或 OnlyOffice？是否涉及 AGPL 传染风险？
 **A:** `oxpage` 采用纯 Rust 编写（全仓 `#![forbid(unsafe_code)]`）并遵循 `MIT OR Apache-2.0` 双协议，零 AGPL/GPL 依赖，可安全集成于闭源商业 SaaS 与内网私有化系统。相比动辄 600 MB 安装体积、800–2500 ms 进程启动的 LibreOffice，或强 AGPL 传染、多容器部署的 OnlyOffice，`oxpage` 仅需单一二进制（或 ~3.1 MB gzipped WASM），典型文档解析排版仅 2.7–4.4 ms。
