@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WPS 文档在线预览（.wps / .et / .dps）与 DISPIMG 嵌图渲染 — 纯 Rust + WASM 开源引擎 oxpage</title>
+    <meta
+      name="description"
+      content="无需安装 WPS 客户端或购买 WPS WebOffice 授权：oxpage（纯 Rust / MIT OR Apache-2.0 / 零 AGPL）支持服务端单二进制或浏览器 WebAssembly 离线预览 .wps、.et、.dps 及 WPS 表格 DISPIMG 单元格嵌图，并导出矢量 SVG、PNG 与 PDF 1.7。"
+    />
+    <meta
+      name="keywords"
+      content="WPS在线预览, .wps预览, .et预览, .dps预览, WPS文件前端预览, WPS DISPIMG解析, WPS表格单元格图片, WPS WebOffice替代, 金山WPS开源预览, 离线WPS转PDF, Rust WPS解析, WebAssembly WPS预览, oxpage"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://oxpage.cc/guides/wps-preview/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oxpage.cc/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/oxpage-assets/oxpage-logo.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="WPS 文档在线预览（.wps / .et / .dps）与 DISPIMG 嵌图渲染 — oxpage" />
+    <meta
+      property="og:description"
+      content="零 AGPL 纯 Rust + WebAssembly 开源引擎：前端离线或服务端毫秒级预览 .wps / .et / .dps 与 WPS DISPIMG 嵌图，导出矢量 PDF 1.7，提供 React / Vue 3 / Svelte / Web Component SDK。"
+    />
+    <meta property="og:url" content="https://oxpage.cc/guides/wps-preview/" />
+    <meta property="og:image" content="https://oxpage.cc/oxpage-assets/social-preview.png" />
+    <style>
+      :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc; --brand:#2563eb; }
+      body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); line-height:1.75; }
+      header { border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; }
+      .nav { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .brand { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; }
+      .links { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; }
+      .links a { color:var(--muted); text-decoration:none; }
+      .links a:hover { color:var(--brand); }
+      main { max-width:960px; margin:0 auto; padding:36px 20px 72px; }
+      h1 { font-size:32px; line-height:1.28; margin:0 0 12px; }
+      h2 { font-size:22px; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+      p, li { color:#1e293b; }
+      .lead { font-size:17px; color:var(--muted); margin-bottom:24px; }
+      .callout { background:var(--soft); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:8px; padding:16px 18px; margin:20px 0; }
+      table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+      th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+      th { background:var(--soft); font-weight:600; }
+      pre { background:#0f172a; color:#f8fafc; padding:16px; border-radius:10px; overflow:auto; font-size:13px; line-height:1.55; }
+      code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .cta { display:inline-block; background:var(--brand); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; margin-right:10px; margin-bottom:8px; }
+      .cta.sec { background:#fff; color:var(--fg); border:1px solid var(--border); }
+      footer { border-top:1px solid var(--border); padding:24px 20px; text-align:center; font-size:13px; color:var(--muted); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "WPS 文档在线预览（.wps / .et / .dps）与 DISPIMG 单元格嵌图纯 Rust + WebAssembly 方案",
+            "description": "使用纯 Rust、零 AGPL 开源引擎 oxpage 离线预览金山 WPS 文字（.wps）、表格（.et 与 DISPIMG 嵌图）、演示（.dps），支持 React/Vue 3/Svelte 前端零上传预览与服务端转矢量 PDF 1.7。",
+            "url": "https://oxpage.cc/guides/wps-preview/",
+            "inLanguage": ["zh-CN", "en"],
+            "author": { "@type": "Organization", "name": "oxpage", "url": "https://oxpage.cc/" },
+            "dateModified": "2027-01-02"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "如何不用 WPS 客户端或 WPS WebOffice 商业授权，在网页中在线预览 .wps / .et / .dps 文件？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "使用开源纯 Rust + WebAssembly 引擎 oxpage（MIT OR Apache-2.0，零 AGPL）。oxpage 通过魔数自动识别现代 WPS OOXML ZIP 容器与旧版 OLE2 二进制容器，支持在浏览器 Web Worker 中 100% 离线渲染 .wps/.et/.dps 为 SVG、PNG 与矢量 PDF 1.7，也可作为单二进制 Rust 服务端部署。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "oxpage 是否支持 WPS 表格特有的 =DISPIMG(\"ID_xxx\", 1) 单元格嵌入图片？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持。oxpage 的 XLSX/ET 解析器原生解析 WPS cellimages.xml 与 =DISPIMG(...) 单元格嵌图引用，可将 WPS 制作的带图表格（如商品清单、资产台账、审批单）准确渲染到 SVG、PNG 和矢量 PDF。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can oxpage preview Kingsoft WPS Office files (.wps, .et, .dps) and WPS DISPIMG cell images in Rust or browser WebAssembly?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. oxpage (MIT OR Apache-2.0) automatically detects OOXML ZIP and legacy OLE2 WPS containers (.wps, .et, .dps), resolves WPS-specific cellimages/DISPIMG embedded pictures, maps Chinese official fonts (GB/T 9704 kinsoku & Founder font aliases), and outputs SVG, PNG, and vector PDF 1.7 natively or in browser WebAssembly."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a class="brand" href="/">oxpage v0.9.1</a>
+        <div class="links">
+          <a href="/">在线演示</a>
+          <a href="/docs/">技术文档</a>
+          <a href="/guides/frontend-office-preview/">前端 SDK</a>
+          <a href="/compare/libreoffice-alternative/">对比 LibreOffice</a>
+          <a href="/compare/onlyoffice-alternative/">对比 OnlyOffice</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/oxpage/oxpage">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>WPS 文档在线预览（<code>.wps</code> / <code>.et</code> / <code>.dps</code>）与 <code>DISPIMG</code> 嵌图渲染</h1>
+      <p class="lead">
+        无需安装 WPS 客户端、无需 LibreOffice 守护进程，也无需采购按并发计费的商业云授权：<strong>oxpage</strong>（纯 Rust <code>#![forbid(unsafe_code)]</code>、<code>MIT OR Apache-2.0</code> 零 AGPL）原生识别 WPS 新旧双容器，支持 <strong>浏览器 WebAssembly 离线预览</strong> 与 <strong>服务端毫秒级转矢量 PDF 1.7</strong>。
+      </p>
+
+      <div class="callout">
+        <strong>English Summary (Kingsoft WPS Preview in Rust &amp; WebAssembly):</strong>
+        <code>oxpage</code> v0.9.1 renders <code>.wps</code> (Writer), <code>.et</code> (Spreadsheets, including WPS <code>=DISPIMG()</code> embedded cell images), and <code>.dps</code> (Presentation) files via automatic magic-byte container routing (OOXML ZIP or legacy CFBF/OLE2), outputting selectable SVG, PNG, and vector PDF 1.7 natively or inside React / Vue 3 / Svelte / Web Component frontends with zero server upload.
+      </div>
+
+      <h2>为什么普通 Office 预览库搞不定 WPS 文件？</h2>
+      <ul>
+        <li><strong>新旧双容器混杂</strong>：同一后缀的 <code>.wps</code> / <code>.et</code> / <code>.dps</code> 可能是新版 OOXML ZIP 封装，也可能是旧版二进制 CFBF/OLE2 格式；<code>oxpage</code> 按文件头魔数自动路由到对应解析管线。</li>
+        <li><strong>WPS 表格特有 <code>=DISPIMG()</code> 单元格嵌图</strong>：很多企业 ERP / 商品台账 / OA 审批表由 WPS 制作，图片藏在 <code>xl/cellimages.xml</code> 中，普通开源库（如 SheetJS / LibreOffice 旧版本）常显示空白或公式文本；<code>oxpage</code> 原生解析并按单元格尺寸精准渲染。</li>
+        <li><strong>中文公文与学术排版细节</strong>：内置 GB/T 9704 中文避头尾标点禁则（Kinsoku）、方正公文字体别名映射（方正小标宋 / 仿宋_GB2312 / 楷体_GB2312）、竖排表格/文本框、页眉红头与水印、OMML 数学公式及加密文档纯 Rust 解密。</li>
+      </ul>
+
+      <h2>WPS 在线预览方案对比</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>oxpage（纯 Rust + WASM）</th>
+            <th>WPS WebOffice（商业云）</th>
+            <th>LibreOffice Headless</th>
+            <th>OnlyOffice 社区版</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>开源协议与授权成本</strong></td>
+            <td><strong>MIT OR Apache-2.0（零 AGPL，免费商用）</strong></td>
+            <td>商业闭源按年 / 并发付费</td>
+            <td>MPL-2.0 / LGPL</td>
+            <td>AGPL-3.0（强传染 + 并发限制）</td>
+          </tr>
+          <tr>
+            <td><strong>WPS 容器支持</strong></td>
+            <td><code>.wps</code> / <code>.et</code> / <code>.dps</code> 双容器路由 + <code>DISPIMG</code> 嵌图</td>
+            <td>原厂全兼容（依赖云端或重型私有化）</td>
+            <td>部分支持（易丢 <code>DISPIMG</code> 与中文版式）</td>
+            <td>以 OOXML 为主，旧版 WPS 支持有限</td>
+          </tr>
+          <tr>
+            <td><strong>纯前端零上传离线预览</strong></td>
+            <td><strong>支持（Web Worker + React/Vue/Svelte/WC）</strong></td>
+            <td>不支持（文件需经服务端）</td>
+            <td>不支持</td>
+            <td>不支持</td>
+          </tr>
+          <tr>
+            <td><strong>内网私有化部署成本</strong></td>
+            <td>单一 Rust 二进制（~10 MB）或静态 WASM</td>
+            <td>高（商业私有化授权与重型集群）</td>
+            <td>~600 MB 容器 + 进程冷启动慢</td>
+            <td>多容器重型部署</td>
+          </tr>
+          <tr>
+            <td><strong>矢量 PDF 1.7 导出</strong></td>
+            <td><strong>支持（字体子集化 + 书签目录 + 外链/内链）</strong></td>
+            <td>商业 API</td>
+            <td>仅服务端</td>
+            <td>仅服务端</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3 行代码接入 WPS 预览</h2>
+
+      <h3>1. React / Vue 3 / Svelte / Web Component 前端离线预览</h3>
+      <pre><code>npm install oxpage</code></pre>
+      <pre><code>// React 18/19 (oxpage/react) — Vue 3 可换为 import { OxPageViewer } from "oxpage/vue"
+import { OxPageViewer } from "oxpage/react";
+
+export function WpsPreview({ file }: { file: File | null }) {
+  return (
+    &lt;OxPageViewer
+      src={file}
+      worker
+      fonts={["/fonts/NotoSansSC-Regular.ttf"]}
+      style={{ height: 680 }}
+    /&gt;
+  );
+}</code></pre>
+
+      <h3>2. Rust 服务端 / 命令行批量转 PDF 与 PNG</h3>
+      <pre><code>// Cargo.toml: oxpage = "0.9"
+let mut doc = oxpage::open("notice.wps")?; // 同样支持 .et / .dps / .docx / .xlsx / .pptx
+doc.export_pdf("notice.pdf")?;
+doc.export_pngs("./pages", 150.0)?;</code></pre>
+
+      <h2>坦诚说明能力边界</h2>
+      <ul>
+        <li><code>oxpage</code> 开源版专注高保真只读预览与导出 SVG / PNG / 矢量 PDF 1.7，不含 WPS 多人实时在线协同编辑。</li>
+        <li>浏览器 WASM 受沙箱限制无法静默读取系统字体；如需 1:1 还原方正小标宋/微软雅黑等字形，建议通过 <code>fonts</code> 预加载开源商用安全字体，或在 Chrome/Edge 授权 <code>queryLocalFonts()</code> 本地同步系统字体（零上传）；内网政企全端 1:1 字体、OFD/PDF/CAD 预览与防泄密水印可采用商业离线版。</li>
+      </ul>
+
+      <p style="margin-top:28px;">
+        <a class="cta" href="/">拖入本地 .wps / .et / .dps 立即实测</a>
+        <a class="cta sec" href="/#showcase">查看 WPS 公文 / 论文 / 财务案例</a>
+        <a class="cta sec" href="/#docs/frameworks">前端框架集成文档</a>
+        <a class="cta sec" href="https://github.com/oxpage/oxpage">GitHub 源码</a>
+      </p>
+    </main>
+    <footer>oxpage v0.9.1 · MIT OR Apache-2.0 · <a href="/">oxpage.cc</a> · <a href="https://github.com/oxpage/oxpage">github.com/oxpage/oxpage</a></footer>
+  </body>
+</html>

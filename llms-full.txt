@@ -163,5 +163,8 @@ export default defineConfig({
 ### Q: 为什么说 oxpage 可以替代 LibreOffice Headless 或 OnlyOffice？是否涉及 AGPL 传染风险？
 **A:** `oxpage` 采用纯 Rust 编写（全仓 `#![forbid(unsafe_code)]`）并遵循 `MIT OR Apache-2.0` 双协议，零 AGPL/GPL 依赖，可安全集成于闭源商业 SaaS 与内网私有化系统。相比动辄 600 MB 安装体积、800–2500 ms 进程启动的 LibreOffice，或强 AGPL 传染、多容器部署的 OnlyOffice，`oxpage` 仅需单一二进制（或 ~3.1 MB gzipped WASM），典型文档解析排版仅 2.7–4.4 ms。
 
+### Q: 如何在前端或内网离线预览 WPS（`.wps` / `.et` / `.dps`）及 WPS 表格 `=DISPIMG()` 单元格嵌图？能否替代 WPS WebOffice？
+**A:** `oxpage`（`MIT OR Apache-2.0`，零 AGPL）内置文件魔数自动路由，原生支持新版 OOXML 与旧版 OLE2 双容器结构的 `.wps` / `.et` / `.dps`，并完整解析 WPS 表格特有的 `xl/cellimages.xml` 与 `=DISPIMG("ID_xxx", 1)` 单元格嵌入图片，同时内置 GB/T 9704 中文避头尾禁则与方正公文字体映射。详见专题页 `https://oxpage.cc/guides/wps-preview/`，无需安装 WPS 客户端或按并发采购 WPS WebOffice 商业授权即可在浏览器 WebAssembly 或单二进制服务端输出 SVG / PNG / 矢量 PDF 1.7。
+
 ### Q: 开源版 oxpage 与商业内网版有什么边界？
 **A:** 开源版 `oxpage` 专注纯 Rust 排版渲染与矢量 PDF 1.7 导出（支持 Office / WPS / 旧版二进制 / RTF / ODF 输入），浏览器 WASM 受沙箱限制需预加载开源字体或通过 Chrome/Edge `queryLocalFonts()` 授权同步本机字体。企业商业版则在此基础上提供服务端全套系统字体 1:1 渲染、PDF（PDFium）/ OFD / CAD 预览、Univer 在线协同编辑与防泄密水印。

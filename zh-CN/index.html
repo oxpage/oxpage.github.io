@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>oxpage — 纯 Rust 跨平台 Office 文档渲染引擎（DOCX / PPTX / XLSX → SVG / PNG / 矢量 PDF）</title>
+    <title>oxpage — 纯 Rust Office &amp; WPS 文档在线预览与渲染引擎（DOCX / PPTX / XLSX / WPS → SVG / PNG / 矢量 PDF）</title>
     <meta
       name="description"
-      content="纯 Rust、零 AGPL 开源 Office 文档排版与渲染引擎：无需 LibreOffice，支持服务端原生及 100% 浏览器 WebAssembly 离线预览 DOCX、PPTX、XLSX、XLSM、CSV、WPS 及旧版 Office，并导出 SVG、PNG 与矢量 PDF 1.7。"
+      content="纯 Rust、零 AGPL 开源 Office 与 WPS 文档排版渲染引擎：无需 LibreOffice 或 WPS 客户端，支持服务端原生及 100% 浏览器 WebAssembly 离线预览 DOCX、PPTX、XLSX、CSV、WPS（.wps/.et/.dps 及 DISPIMG 嵌图）与旧版 Office，并导出 SVG、PNG 与矢量 PDF 1.7。"
     />
     <meta
       name="keywords"
-      content="oxpage, Rust, WebAssembly, WASM, Office在线预览, 离线文档预览, 私有化部署, 内网Office预览, DOCX预览, PPTX渲染, XLSX公式渲染, WPS预览, OFD预览, 矢量PDF导出, 在线协同编辑, 零AGPL, LibreOffice替代方案"
+      content="oxpage, Rust, WebAssembly, WASM, Office在线预览, WPS在线预览, .wps预览, .et预览, .dps预览, WPS DISPIMG, WPS WebOffice替代, 离线文档预览, 私有化部署, 内网Office预览, DOCX预览, PPTX渲染, XLSX公式渲染, 矢量PDF导出, 零AGPL, LibreOffice替代方案"
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://oxpage.cc/zh-CN/" />
@@ -73,13 +73,21 @@
                   "@type": "Answer",
                   "text": "可以。oxpage 是纯 Rust、MIT OR Apache-2.0 零 AGPL 引擎，无需 LibreOffice 或 AGPL 传染的 OnlyOffice，典型文档解析排版仅 2.7–4.4 ms，支持服务端原生或浏览器 WebAssembly 离线输出 SVG、PNG 与矢量 PDF 1.7。"
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "支持前端或内网离线预览 WPS（.wps / .et / .dps）与 WPS 表格 DISPIMG 单元格嵌图吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持。oxpage 内置魔数容器自动路由，同时兼容新版 OOXML 与旧版 OLE2 结构的 .wps、.et、.dps 文件，并原生解析 WPS 表格特有的 =DISPIMG() 单元格嵌图与中文公文排版，无需安装 WPS 客户端或购买 WPS WebOffice 授权。"
+                }
               }
             ]
           }
         ]
       }
     </script>
-    <script type="module" crossorigin src="../assets/main-C8_REfIl.js"></script>
+    <script type="module" crossorigin src="../assets/main-DhWrh33j.js"></script>
     <link rel="stylesheet" crossorigin href="../assets/main-CM_Xdnyv.css">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary">
@@ -95,6 +103,7 @@
           <a href="/compare/libreoffice-alternative/">对比 LibreOffice</a> ·
           <a href="/compare/onlyoffice-alternative/">对比 OnlyOffice</a> ·
           <a href="/guides/frontend-office-preview/">前端 SDK 指南</a> ·
+          <a href="/guides/wps-preview/">WPS 在线预览指南</a> ·
           <a href="/llms.txt">llms.txt</a> ·
           <a href="../?lang=en">English Version (EN)</a> ·
           <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a>

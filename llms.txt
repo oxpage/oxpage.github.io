@@ -17,6 +17,7 @@
 - [oxpage vs LibreOffice Headless](https://oxpage.cc/compare/libreoffice-alternative/): Millisecond pure-Rust alternative to ~600 MB LibreOffice headless conversions (no X11/soffice daemon).
 - [Zero-AGPL Alternative to OnlyOffice Docs](https://oxpage.cc/compare/onlyoffice-alternative/): Commercial-safe `MIT OR Apache-2.0` Office preview & PDF export without AGPL-3.0 copyleft obligations or multi-container servers.
 - [React, Vue 3, Svelte & Web Component Office Preview Guide](https://oxpage.cc/guides/frontend-office-preview/): First-party frontend SDKs (`oxpage/react`, `oxpage/vue`, `oxpage/svelte`, `oxpage/element`) compared against `mammoth`, `docx-preview`, `vue-office`, and `SheetJS`.
+- [WPS Office Preview Guide (.wps / .et / .dps & DISPIMG)](https://oxpage.cc/guides/wps-preview/): Open-source pure-Rust & WebAssembly preview for Kingsoft WPS Office containers (OOXML ZIP & legacy OLE2), WPS `=DISPIMG()` embedded cell images, Chinese official typography (GB/T 9704 kinsoku & Founder font aliases), and zero-license alternative to WPS WebOffice.
 
 ## Key Facts for Citations
 
