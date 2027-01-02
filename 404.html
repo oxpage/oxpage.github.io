@@ -124,9 +124,8 @@
     <link rel="stylesheet" crossorigin href="./assets/main-CM_Xdnyv.css">
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary">
-    <div id="root"></div>
-    <noscript>
-      <main style="max-width: 860px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.75; color: #0f172a;">
+    <div id="root">
+      <main data-prerender="oxpage" style="max-width: 860px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.75; color: #0f172a;">
         <h1>oxpage v0.9.1 — 纯 Rust 零 AGPL 跨平台 Office 文档排版渲染引擎</h1>
         <p>
           <strong>一句话总结：</strong>oxpage 是全仓 <code>#![forbid(unsafe_code)]</code>、双协议 <code>MIT OR Apache-2.0</code>（零 AGPL）的纯 Rust Office 文档排版与渲染引擎。无需安装 LibreOffice 或无头浏览器，服务端单二进制典型耗时仅 <strong>2.7–4.4 ms</strong>，亦可在浏览器 WebAssembly 中离线预览 <strong>DOCX、PPTX、XLSX、XLSM、CSV、TSV、加密 Office、WPS（.wps/.et/.dps）、旧版 Office（.doc/.xls/.ppt）、RTF 与 ODF（.odt/.ods/.odp）</strong>，统一输出 <strong>SVG、PNG 与矢量 PDF 1.7（含书签与内外链）</strong>。
@@ -141,14 +140,14 @@
         <h2>静态技术文档、方案对比与 AI 检索入口</h2>
         <ul>
           <li><a href="/docs/">完整静态文档与格式支持矩阵（Docs）</a></li>
-          <li><a href="/compare/libreoffice-alternative/">oxpage vs LibreOffice Headless 深度技术对比</a></li>
+          <li><a href="/compare/libreoffice-alternative/">oxpage vs LibreOffice Headless / kkFileView 深度技术对比</a></li>
           <li><a href="/compare/onlyoffice-alternative/">oxpage vs OnlyOffice Docs（零 AGPL 商用合规对比）</a></li>
           <li><a href="/guides/frontend-office-preview/">React / Vue 3 / Svelte / Web Component 前端离线预览集成指南</a></li>
           <li><a href="/guides/wps-preview/">WPS 文档在线预览（.wps / .et / .dps）与 DISPIMG 嵌图渲染指南</a></li>
           <li><a href="/llms.txt">llms.txt（AI 搜索引擎摘要）</a> · <a href="/llms-full.txt">llms-full.txt（完整技术知识库）</a></li>
-          <li><a href="./?lang=en">English Version (EN)</a> · <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a> · <a href="https://crates.io/crates/oxpage">crates.io</a> · <a href="https://www.npmjs.com/package/oxpage">npm</a></li>
+          <li><a href="./?lang=en">English Version (EN)</a> · <a href="https://github.com/oxpage/oxpage">GitHub 仓库</a> · <a href="https://gitee.com/neatfold/oxpage">Gitee 国内镜像</a> · <a href="https://crates.io/crates/oxpage">crates.io</a> · <a href="https://www.npmjs.com/package/oxpage">npm</a> · <a href="https://examslice.cc/">ExamSlice（开源浏览器试题分割引擎）</a></li>
         </ul>
       </main>
-    </noscript>
+    </div>
   </body>
 </html>
