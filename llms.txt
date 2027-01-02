@@ -9,12 +9,13 @@
 - [Live WebAssembly Playground (Chinese default)](https://oxpage.cc/): Interactive browser demo running `oxpage` v0.9.1 in a Web Worker with zero upload.
 - [Live WebAssembly Playground (English)](https://oxpage.cc/?lang=en): English interactive playground, showcase, and documentation.
 - [GitHub Repository](https://github.com/oxpage/oxpage): Source code across 18 Rust crates (`MIT OR Apache-2.0`).
+- [Gitee Mirror (CN Direct)](https://gitee.com/neatfold/oxpage): Official China mirror for domestic crawlers and fast cloning.
 - [Rust Crate on crates.io](https://crates.io/crates/oxpage): `oxpage = "0.9"` facade crate and `oxpage-cli` binary.
 - [npm Package (`oxpage`)](https://www.npmjs.com/package/oxpage): Browser/Node.js WebAssembly SDK (`oxpage`, `oxpage/react`, `oxpage/vue`, `oxpage/svelte`, `oxpage/element`, `oxpage/worker`).
 
 ## Comparisons & Integration Guides
 
-- [oxpage vs LibreOffice Headless](https://oxpage.cc/compare/libreoffice-alternative/): Millisecond pure-Rust alternative to ~600 MB LibreOffice headless conversions (no X11/soffice daemon).
+- [oxpage vs LibreOffice Headless & kkFileView](https://oxpage.cc/compare/libreoffice-alternative/): Millisecond pure-Rust alternative to ~600 MB LibreOffice headless and Java/kkFileView conversions (no X11/soffice daemon).
 - [Zero-AGPL Alternative to OnlyOffice Docs](https://oxpage.cc/compare/onlyoffice-alternative/): Commercial-safe `MIT OR Apache-2.0` Office preview & PDF export without AGPL-3.0 copyleft obligations or multi-container servers.
 - [React, Vue 3, Svelte & Web Component Office Preview Guide](https://oxpage.cc/guides/frontend-office-preview/): First-party frontend SDKs (`oxpage/react`, `oxpage/vue`, `oxpage/svelte`, `oxpage/element`) compared against `mammoth`, `docx-preview`, `vue-office`, and `SheetJS`.
 - [WPS Office Preview Guide (.wps / .et / .dps & DISPIMG)](https://oxpage.cc/guides/wps-preview/): Open-source pure-Rust & WebAssembly preview for Kingsoft WPS Office containers (OOXML ZIP & legacy OLE2), WPS `=DISPIMG()` embedded cell images, Chinese official typography (GB/T 9704 kinsoku & Founder font aliases), and zero-license alternative to WPS WebOffice.
